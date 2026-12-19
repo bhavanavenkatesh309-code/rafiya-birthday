@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To My Favourite Human — Rafiya</title>
+<meta name="claude:search" content="An animated birthday greeting website with an opening envelope and letter, flip cards with doodle drawings, tap-to-reveal flower wishes, and a final heartfelt message page. Dark blue night-sky look with soft pastel accents. Similar to a digital birthday card or scrapbook.">
+<style>
+:root{--night:#07132e;--blue:#183d78;--paper:#fffaf0;--ink:#25334d}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:#fff;background:radial-gradient(ellipse at 20% 15%,#1b3970 0%,transparent 42%),radial-gradient(ellipse at 80% 75%,#172b59 0%,transparent 40%),linear-gradient(135deg,#050b1e,#0a1b3d 55%,#080f29);min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 10% 20%,#fff 98%,transparent),radial-gradient(1px 1px at 30% 70%,#b9d5ff 98%,transparent),radial-gradient(2px 2px at 75% 25%,#fff 98%,transparent),radial-gradient(1px 1px at 90% 80%,#d7e6ff 98%,transparent),radial-gradient(1px 1px at 55% 45%,#fff 98%,transparent);background-size:260px 220px;opacity:.75}
+.page{display:none;min-height:100vh;padding:28px 18px;align-items:center;justify-content:center;text-align:center;position:relative;z-index:1}
+.page.active{display:flex}
+.inner{width:min(760px,100%);margin:auto}
+.eyebrow{letter-spacing:4px;text-transform:uppercase;font:12px Arial,sans-serif;color:#b9d2ff}
+h1{font-size:clamp(42px,9vw,76px);font-weight:normal;margin:14px 0;color:#f4f6ff}
+h2{font-size:clamp(30px,6vw,48px);font-weight:normal;margin:10px 0 20px}
+p{font-size:18px;line-height:1.8}
+.sub{color:#c7d8f6}
+button{border:1px solid #a8c8ff;background:#214b8d;color:white;border-radius:30px;padding:14px 26px;font-size:15px;cursor:pointer;margin:12px;transition:.2s}
+button:hover{background:#3263aa;transform:translateY(-2px)}
+.small{font:12px Arial,sans-serif;letter-spacing:2px;color:#c6d8f6}
+#envelopePage{overflow:hidden}
+.envelope-stage{width:min(440px,92vw);height:370px;margin:20px auto 0;position:relative;display:flex;align-items:flex-end;justify-content:center}
+.letter{position:fixed;z-index:4;bottom:-90vh;left:50%;transform:translate(-50%,0);width:min(520px,90vw);height:auto;max-height:82vh;background:var(--paper);color:var(--ink);padding:28px 24px;border-radius:3px;box-shadow:0 8px 30px #0008;text-align:center;opacity:0;overflow-y:auto;transition:bottom 1.5s ease,opacity .45s ease;display:block}
+.letter h2{font-size:26px;color:#24477c;margin:0 0 12px}
+.letter p{font-size:14px;line-height:1.5;margin:5px 0}
+.envelope-art{position:absolute;z-index:3;bottom:15px;width:min(390px,88vw);height:250px;cursor:pointer;filter:drop-shadow(0 18px 22px #0008);transition:transform 1.3s ease,opacity 1s ease}
+.envelope-art svg{width:100%;height:100%;display:block;overflow:visible}
+.flap{transform-origin:195px 12px;transition:transform .85s ease}
+.seal{transform-origin:center;transition:opacity .35s ease}
+.envelope-stage.open .flap{transform:rotateX(180deg)}
+.envelope-stage.open .seal{opacity:0}
+.envelope-stage.open .letter{bottom:10vh;opacity:1;z-index:4}
+.envelope-stage.open .envelope-art{transform:translateY(430px);opacity:0;pointer-events:none}
+.hint{margin-top:20px;color:#c8d9f7;font:13px Arial,sans-serif;letter-spacing:1px}
+.letter-note{font:italic 14px Georgia;color:#55709a;margin-top:12px}
+.content-card{background:#ffffff12;border:1px solid #ffffff35;border-radius:18px;padding:28px;margin:20px auto;backdrop-filter:blur(5px)}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:22px}
+.tile{padding:18px;border:1px solid #9dbcf055;border-radius:14px;background:#ffffff0d;font-size:17px}
+.awards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.award{padding:20px;border-radius:15px;background:linear-gradient(145deg,#23477c,#12284f);border:1px solid #a9caff55}
+.flower-grid{display:grid;grid-template-columns:repeat(2,minmax(120px,1fr));gap:14px;max-width:500px;margin:24px auto}
+.flower{background:#ffffff12;border:1px solid #aac8ff66;border-radius:16px;padding:20px 10px;min-height:120px}
+.flower span{font-size:34px;display:block;margin-bottom:8px}
+.flower small{display:block;color:#d8e5ff;font-size:14px;line-height:1.5}
+@media(max-width:480px){.envelope-stage{height:340px}.letter{padding:22px 17px}.letter h2{font-size:26px}.letter{padding:22px 18px}.letter p{font-size:13px}.envelope-art{height:220px}}
+
+.flip-intro{margin:12px auto 24px;max-width:620px}
+.flip-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:26px auto;max-width:900px}
+.flip-card{appearance:none;-webkit-appearance:none;border:0;background:transparent;padding:0;margin:0;width:100%;height:220px;perspective:1000px;cursor:pointer}
+.flip-card:hover{transform:translateY(-3px);background:transparent}
+.flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.7,.2,1)}
+.flip-card.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-front,.flip-back{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;overflow:hidden;padding:18px 14px;box-shadow:0 12px 28px #0005}
+.flip-front{color:#20385f;background:linear-gradient(145deg,#fff9f0,#e8f1ff);border:2px solid #a9c9f4;outline:1px dashed #789fd2;outline-offset:-8px}
+.flip-front:before,.flip-back:before{content:"";position:absolute;inset:8px;border:1px dashed #8aaad2;border-radius:16px;pointer-events:none}
+.flip-front .doodle{display:block;width:56px;height:56px;margin-bottom:10px;filter:drop-shadow(0 3px 2px #8da9cf55)}.doodle svg,.back-doodle svg{width:100%;height:100%;display:block}
+.flip-front .card-number{font:11px Arial,sans-serif;letter-spacing:3px;color:#6384b5;margin-bottom:8px}
+.flip-front .front-title{font:italic 19px Georgia,serif;line-height:1.3;max-width:170px}
+.flip-front .tiny-hearts{font-size:17px;color:#6389c2;margin-top:10px;letter-spacing:6px}
+.flip-back{transform:rotateY(180deg);color:#263b5e;background:linear-gradient(145deg,#fffaf2,#e9f2ff);border:2px solid #a9c9f4}
+.flip-back .back-doodle{display:block;width:36px;height:36px;margin-bottom:10px}
+.flip-back p{font:16px/1.55 Georgia,serif;margin:0;position:relative;z-index:1}
+.flip-back .back-heart{font-size:20px;margin-top:12px;color:#547db7}
+.flip-hint{font:12px Arial,sans-serif;letter-spacing:1px;color:#c8d9f7;margin-top:8px}
+@media(max-width:700px){.flip-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.flip-card{height:205px}.flip-front .front-title{font-size:17px}.flip-back p{font-size:14px}}
+@media(max-width:360px){.flip-card{height:190px}.flip-front .doodle{width:46px;height:46px}.flip-back p{font-size:13px}}
+
+
+@media(max-width:600px){
+ .letter{width:92vw;max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);padding:22px 17px;box-sizing:border-box;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+ .envelope-stage.open .letter{bottom:20px}
+ .letter h2{font-size:22px}
+ .letter p{font-size:13.5px;line-height:1.55;overflow-wrap:anywhere}
+ .letter button{width:100%;box-sizing:border-box;margin:14px 0 4px;padding:12px 16px;font-size:14px}
+}
+@media(max-height:560px){.envelope-stage.open .letter{bottom:10px;max-height:calc(100dvh - 20px)}}
+
+/* Mobile-safe flip cards: no 3D transforms, spans made block-level */
+.flip-card{display:block;position:relative;perspective:none;-webkit-tap-highlight-color:transparent;font:inherit;text-align:center;color:inherit}
+.flip-card:hover{transform:none}
+@media(hover:hover){.flip-card:hover{transform:translateY(-3px)}}
+.flip-inner{display:block;position:relative;width:100%;height:100%;transform-style:flat;-webkit-transform-style:flat;transition:none}
+.flip-card.flipped .flip-inner{transform:none}
+.flip-front,.flip-back{display:flex;position:absolute;top:0;right:0;bottom:0;left:0;backface-visibility:visible;-webkit-backface-visibility:visible;transition:opacity .45s ease,transform .45s ease;box-sizing:border-box;min-height:0}
+.flip-front{opacity:1;visibility:visible;transform:scale(1);z-index:2}
+.flip-back{transform:scale(.92);opacity:0;visibility:hidden;z-index:1}
+.flip-card.flipped .flip-front{opacity:0;visibility:hidden;transform:scale(.92);z-index:1}
+.flip-card.flipped .flip-back{opacity:1;visibility:visible;transform:scale(1);z-index:2}
+.flip-front .doodle,.flip-back .back-doodle{flex:none}
+.flip-grid{width:100%}
+/* Auto-height cards so doodle + full sentence always sit inside the box */
+.flip-card{height:auto;min-height:220px}
+.flip-inner{display:grid;height:100%;min-height:220px}
+.flip-front,.flip-back{position:relative;top:auto;right:auto;bottom:auto;left:auto;grid-area:1/1;height:auto;min-height:220px;overflow:visible;padding:26px 20px;justify-content:center}
+.flip-back p{font-size:15px;line-height:1.5;overflow-wrap:break-word;word-break:normal;max-width:100%}
+.flip-back .back-doodle{width:40px;height:40px;margin-bottom:10px}
+.flip-back .back-heart{margin-top:10px}
+@media(max-width:700px){.flip-card,.flip-inner,.flip-front,.flip-back{min-height:230px}.flip-back p{font-size:14px}.flip-front,.flip-back{padding:24px 16px}}
+@media(max-width:360px){.flip-card,.flip-inner,.flip-front,.flip-back{min-height:240px}.flip-back p{font-size:13.5px}}
+</style>
+</head>
+<body>
+<section class="page active" id="welcome">
+ <div class="inner">
+  <div class="eyebrow">A birthday surprise for</div>
+  <h1>Rafiya ♡</h1>
+  <h2>To My Favourite Human</h2>
+  <p class="small">MADE WITH LOVE, JUST FOR YOU 🌷</p>
+  <button onclick="showPage('envelopePage')">Surprise for You ✨</button>
+ </div>
+</section>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="d-bunny" viewBox="0 0 48 48"><g stroke="#3b5f9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="17" cy="12" rx="4.5" ry="10" fill="#fff"/><ellipse cx="31" cy="12" rx="4.5" ry="10" fill="#fff"/><ellipse cx="17" cy="13" rx="1.8" ry="6" fill="#ffc9dc" stroke="none"/><ellipse cx="31" cy="13" rx="1.8" ry="6" fill="#ffc9dc" stroke="none"/><circle cx="24" cy="31" r="13" fill="#fff"/><circle cx="19" cy="29" r="1.4" fill="#3b5f9a"/><circle cx="29" cy="29" r="1.4" fill="#3b5f9a"/><path d="M22.5 33.5h3l-1.5 2z" fill="#ff9fbd"/><path d="M24 35.5v2M21 38c1.5 1.2 4.5 1.2 6 0"/><circle cx="15" cy="34" r="2" fill="#ffc9dc" stroke="none"/><circle cx="33" cy="34" r="2" fill="#ffc9dc" stroke="none"/></g></symbol><symbol id="d-mooncat" viewBox="0 0 48 48"><g stroke="#3b5f9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6a17 17 0 1 0 22 22A14 14 0 0 1 20 6z" fill="#ffe9a8"/><path d="M14 38l-1-8 6 3h10l6-3-1 8z" fill="#fff"/><path d="M15 40c0-5 4-8 9-8s9 3 9 8z" fill="#fff"/><circle cx="21" cy="37" r="1" fill="#3b5f9a"/><circle cx="27" cy="37" r="1" fill="#3b5f9a"/><path d="M23 39.5h2"/><path d="M38 8l1 3 3 1-3 1-1 3-1-3-3-1 3-1z" fill="#ffe9a8"/></g></symbol><symbol id="d-teddy" viewBox="0 0 48 48"><g stroke="#3b5f9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="6" fill="#e8b98a"/><circle cx="36" cy="14" r="6" fill="#e8b98a"/><circle cx="12" cy="14" r="2.5" fill="#f6d9bd" stroke="none"/><circle cx="36" cy="14" r="2.5" fill="#f6d9bd" stroke="none"/><circle cx="24" cy="26" r="16" fill="#e8b98a"/><ellipse cx="24" cy="31" rx="7" ry="5.5" fill="#f6d9bd"/><circle cx="18" cy="23" r="1.6" fill="#3b5f9a"/><circle cx="30" cy="23" r="1.6" fill="#3b5f9a"/><ellipse cx="24" cy="29" rx="2.2" ry="1.6" fill="#3b5f9a"/><path d="M24 31v2.5M21 34c1.5 1.3 4.5 1.3 6 0"/></g></symbol><symbol id="d-letter" viewBox="0 0 48 48"><g stroke="#3b5f9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="12" width="36" height="26" rx="3" fill="#fff"/><path d="M6 14l18 14 18-14"/><path d="M6 37l13-12M42 37L29 25"/><path d="M24 9c-3-4-8-1-5 3 1.5 1.8 5 4 5 4s3.5-2.200 5-4c3-4-2-7-5-3z" fill="#ff9fbd"/></g></symbol><symbol id="d-ribbon" viewBox="0 0 48 48"><g stroke="#3b5f9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 24C14 12 5 14 6 24s10 12 18 0z" fill="#ffc9dc"/><path d="M24 24c10-12 19-10 18 0s-10 12-18 0z" fill="#ffc9dc"/><path d="M22 28l-7 15 7-4 3 5 2-14zM26 28l7 15-7-4"  fill="#ffb3cf"/><circle cx="24" cy="25" r="4.5" fill="#ff9fbd"/></g></symbol><symbol id="d-tulip" viewBox="0 0 48 48"><g stroke="#3b5f9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 24v20"/><path d="M24 40c-8 0-11-6-11-11 7 0 11 4 11 11zM24 36c6 0 9-4 9-9-6 0-9 3-9 9z" fill="#bfe8c9"/><path d="M12 8c0 10 4 17 12 17s12-7 12-17l-6 5-6-7-6 7z" fill="#ffc9dc"/></g></symbol><symbol id="d-polar" viewBox="0 0 48 48"><g stroke="#3b5f9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="5.5" fill="#fff"/><circle cx="36" cy="14" r="5.5" fill="#fff"/><circle cx="12" cy="14" r="2.2" fill="#cfe2ff" stroke="none"/><circle cx="36" cy="14" r="2.2" fill="#cfe2ff" stroke="none"/><circle cx="24" cy="25" r="15" fill="#fff"/><ellipse cx="24" cy="30" rx="6.5" ry="5" fill="#eaf2ff"/><circle cx="18" cy="22" r="1.5" fill="#3b5f9a"/><circle cx="30" cy="22" r="1.5" fill="#3b5f9a"/><ellipse cx="24" cy="28" rx="2.200" ry="1.600" fill="#3b5f9a"/><path d="M24 30v2M21.500 33c1.300 1.200 4.200 1.200 5 0"/><path d="M10 38c8 5 20 5 28 0v5c-8 4-20 4-28 0z" fill="#8fb4ee"/></g></symbol><symbol id="d-cloud" viewBox="0 0 48 48"><g stroke="#3b5f9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 36a8 8 0 0 1-1-16 11 11 0 0 1 21-2 9 9 0 0 1 1 18z" fill="#fff"/><path d="M24 33c-6-4-8-8-6-11 2-2.500 5-1.500 6 1 1-2.500 4-3.500 6-1 2 3 0 7-6 11z" fill="#8fb4ee"/></g></symbol><symbol id="d-daisy" viewBox="0 0 48 48"><g stroke="#3b5f9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g><ellipse cx="24" cy="13" rx="4.2" ry="8" fill="#fff" transform="rotate(0 24 24)"/><ellipse cx="24" cy="13" rx="4.2" ry="8" fill="#fff" transform="rotate(45 24 24)"/><ellipse cx="24" cy="13" rx="4.2" ry="8" fill="#fff" transform="rotate(90 24 24)"/><ellipse cx="24" cy="13" rx="4.2" ry="8" fill="#fff" transform="rotate(135 24 24)"/><ellipse cx="24" cy="13" rx="4.2" ry="8" fill="#fff" transform="rotate(180 24 24)"/><ellipse cx="24" cy="13" rx="4.2" ry="8" fill="#fff" transform="rotate(225 24 24)"/><ellipse cx="24" cy="13" rx="4.2" ry="8" fill="#fff" transform="rotate(270 24 24)"/><ellipse cx="24" cy="13" rx="4.2" ry="8" fill="#fff" transform="rotate(315 24 24)"/></g><circle cx="24" cy="24" r="5.500" fill="#ffd96b"/></g></symbol><symbol id="d-koala" viewBox="0 0 48 48"><g stroke="#3b5f9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="16" r="8" fill="#c9d3e3"/><circle cx="39" cy="16" r="8" fill="#c9d3e3"/><circle cx="9" cy="16" r="4" fill="#f4f7fc" stroke="none"/><circle cx="39" cy="16" r="4" fill="#f4f7fc" stroke="none"/><circle cx="24" cy="26" r="15" fill="#c9d3e3"/><circle cx="18" cy="23" r="1.600" fill="#3b5f9a"/><circle cx="30" cy="23" r="1.600" fill="#3b5f9a"/><ellipse cx="24" cy="29" rx="4" ry="5.500" fill="#4b5f86"/><path d="M21 35c1.500 1.300 4.500 1.300 6 0"/></g></symbol><symbol id="d-blossom" viewBox="0 0 48 48"><g stroke="#3b5f9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g><ellipse cx="24" cy="14" rx="6" ry="8" fill="#ffd1e1" transform="rotate(0 24 24)"/><ellipse cx="24" cy="14" rx="6" ry="8" fill="#ffd1e1" transform="rotate(72 24 24)"/><ellipse cx="24" cy="14" rx="6" ry="8" fill="#ffd1e1" transform="rotate(144 24 24)"/><ellipse cx="24" cy="14" rx="6" ry="8" fill="#ffd1e1" transform="rotate(216 24 24)"/><ellipse cx="24" cy="14" rx="6" ry="8" fill="#ffd1e1" transform="rotate(288 24 24)"/></g><circle cx="24" cy="24" r="4" fill="#ffe9a8"/></g></symbol><symbol id="d-butterfly" viewBox="0 0 48 48"><g stroke="#3b5f9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 24C16 8 4 10 6 22c1 7 10 8 18 2z" fill="#bcd5ff"/><path d="M24 24c8-16 20-14 18-2-1 7-10 8-18 2z" fill="#bcd5ff"/><path d="M24 26C14 28 10 38 17 41c5 2 7-5 7-15zM24 26c10 2 14 12 7 15-5 2-7-5-7-15z" fill="#e1ecff"/><path d="M24 18v18"/><path d="M24 18c-2-5-4-7-6-8M24 18c2-5 4-7 6-8"/><circle cx="14" cy="19" r="2.200" fill="#fff" stroke="none"/><circle cx="34" cy="19" r="2.200" fill="#fff" stroke="none"/></g></symbol><symbol id="d-cat" viewBox="0 0 48 48"><g stroke="#3b5f9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22L7 6l12 8zM40 22l1-16-12 8z" fill="#ffd9a8"/><ellipse cx="24" cy="27" rx="17" ry="14" fill="#ffd9a8"/><path d="M19 22q2 2 4 0M25 22q2 2 4 0"/><path d="M22.500 28.500h3l-1.500 2z" fill="#ff9fbd"/><path d="M24 30.500v2M21 33c1.500 1.200 4.500 1.200 6 0"/><path d="M4 27l9 1M4 33l9-2M44 27l-9 1M44 33l-9-2"/></g></symbol><symbol id="d-sparkle" viewBox="0 0 48 48"><g stroke="#3b5f9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 5c1 11 4 14 15 15-11 1-14 4-15 15-1-11-4-14-15-15 11-1 14-4 15-15z" fill="#ffe9a8"/><path d="M37 28c.5 5 2 6.500 7 7-5 .5-6.500 2-7 7-.5-5-2-6.500-7-7 5-.5 6.500-2 7-7z" fill="#fff"/></g></symbol><symbol id="d-galaxy" viewBox="0 0 48 48"><g stroke="#3b5f9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="18" fill="#5a7fc4"/><path d="M24 24c4-6 11-4 11 2s-8 10-15 5-5-14 3-17" fill="none" stroke="#fff"/><circle cx="24" cy="24" r="2.500" fill="#ffe9a8" stroke="none"/><circle cx="14" cy="14" r="1" fill="#fff" stroke="none"/><circle cx="36" cy="36" r="1" fill="#fff" stroke="none"/><circle cx="35" cy="13" r="1.200" fill="#ffe9a8" stroke="none"/></g></symbol><symbol id="d-heart" viewBox="0 0 48 48"><g stroke="#3b5f9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 41C10 31 6 22 11 15c4-5 11-3 13 2 2-5 9-7 13-2 5 7 1 16-13 26z" fill="#8fb4ee"/><path d="M15 20c1-3 4-4 6-3" stroke="#fff"/></g></symbol></defs></svg>
+<section class="page" id="envelopePage">
+ <div class="inner">
+  <div class="eyebrow">A little something, sealed with love</div>
+  <div class="envelope-stage" id="stage">
+   <article class="letter" id="letter">
+    <h2>Happy Birthday, Rafiya! ♡</h2>
+    <p>Happy birthday to the most precious person in my life!</p>
+    <p>Honestly, I don't even know where to start. You are like sunshine, someone who makes everyone laugh, brings happiness wherever you go, and helps others without thinking twice. I'm genuinely lucky to have someone like you in my life.</p>
+    <p>You're literally a golden retriever in human form — full of energy, always making every person laugh, spreading happiness everywhere, and somehow making even the most ordinary moments fun. Never lose that cheerful side of yours because it's one of the many things that makes you special.</p>
+    <p>Even though I don't talk much or express my feelings properly, I want you to know that I'm truly thankful to have you in my life. Thank you for being there, for understanding me, and most importantly, for putting up with me and all my nonsense.</p>
+    <p>Because of you and Zoya, my degree journey has become and will always remain memorable. I know I stick with you a lot, but that's only because I genuinely enjoy being around you. The little conversations, random laughs, silly moments and all the memories we've made mean more to me than I can explain.</p>
+    <p>I hope you never forget how special you are and how much happiness you bring to every person around you. You deserve all the love, happiness, success and beautiful things.</p>
+    <p>“May the year ahead bring you countless reasons to smile, dreams coming true, and beautiful memories that you'll cherish forever.”</p>
+    <p>Once again, <strong>HAPPY BIRTHDAY!</strong></p>
+    <p class="letter-note">With all my love ♡</p>
+    <button onclick="showPage('lovePage')">Continue to the next surprise ♡</button>
+   </article>
+   <div class="envelope-art" id="envelope" role="button" tabindex="0" aria-label="Open the blue envelope" onclick="openLetter()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLetter()}">
+    <svg viewBox="0 0 390 250" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+     <defs>
+      <linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4778bd"/><stop offset=".55" stop-color="#204b88"/><stop offset="1" stop-color="#102c5b"/></linearGradient>
+      <linearGradient id="flapg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#6b94ce"/><stop offset="1" stop-color="#244f8c"/></linearGradient>
+      <linearGradient id="rose" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c5dcff"/><stop offset=".55" stop-color="#6e9edb"/><stop offset="1" stop-color="#315f9f"/></linearGradient>
+     </defs>
+     <rect x="4" y="12" width="382" height="230" rx="9" fill="#071a3c" opacity=".45"/>
+     <path d="M5 20 Q5 12 14 12 H376 Q385 12 385 20 V232 Q385 240 376 240 H14 Q5 240 5 232Z" fill="url(#body)" stroke="#8db5ec" stroke-width="2"/>
+     <path d="M7 20 L195 150 L383 20" fill="none" stroke="#91b8ed" stroke-width="2" opacity=".55"/>
+     <path d="M7 237 L151 115 L195 150 L239 115 L383 237Z" fill="#1a4178" stroke="#709bd2" stroke-width="1.5"/>
+     <path d="M7 20 L195 151 L383 20Z" fill="url(#flapg)" stroke="#a5c7f3" stroke-width="2" class="flap"/>
+     <path d="M7 20 L195 151 L383 20" fill="none" stroke="#d3e5ff" stroke-width="1.5" opacity=".45"/>
+     <g class="seal">
+      <circle cx="195" cy="151" r="31" fill="#0c2854" opacity=".45"/>
+      <circle cx="195" cy="148" r="27" fill="url(#rose)" stroke="#c3dcff" stroke-width="1.4"/>
+      <g fill="#9fc3f2" stroke="#d8e8ff" stroke-width="1">
+       <ellipse cx="195" cy="137" rx="7" ry="13"/>
+       <ellipse cx="206" cy="145" rx="7" ry="13" transform="rotate(65 206 145)"/>
+       <ellipse cx="202" cy="158" rx="7" ry="13" transform="rotate(135 202 158)"/>
+       <ellipse cx="188" cy="158" rx="7" ry="13" transform="rotate(225 188 158)"/>
+       <ellipse cx="184" cy="145" rx="7" ry="13" transform="rotate(295 184 145)"/>
+      </g>
+      <circle cx="195" cy="149" r="5" fill="#e2efff"/>
+     </g>
+    </svg>
+   </div>
+  </div>
+  <div class="hint" id="hint">✦ CLICK THE ENVELOPE TO OPEN ✦</div>
+ </div>
+</section>
+
+<section class="page" id="lovePage"><div class="inner">
+ <div class="eyebrow">A little collection for you</div>
+ <h2>A Few Things I Love About You ♡</h2>
+ <p class="sub flip-intro">Little things I wanted you to know. Tap a card to turn it over. 🌷</p>
+ <div class="flip-grid">
+
+  <button class="flip-card" type="button" aria-label="Flip card 1" aria-pressed="false" onclick="flipCard(this)">
+   <span class="flip-inner">
+    <span class="flip-front">
+     <span class="doodle"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#d-bunny"/></svg></span>
+     <span class="card-number">♡ 01 ♡</span>
+     <span class="front-title">A little thing I love</span>
+     <span class="tiny-hearts">✦ ♡ ✦</span>
+    </span>
+    <span class="flip-back">
+     <span class="back-doodle"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#d-bunny"/></svg></span>
+     <p>You have a way of turning even my worst days into good ones.</p>
+     <span class="back-heart">♡</span>
+    </span>
+   </span>
+  </button>
+
+  <button class="flip-card" type="button" aria-label="Flip card 2" aria-pressed="false" onclick="flipCard(this)">
+   <span class="flip-inner">
+    <span class="flip-front">
+     <span class="doodle"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#d-mooncat"/></svg></span>
+     <span class="card-number">♡ 02 ♡</span>
+     <span class="front-title">You make it fun</span>
+     <span class="tiny-hearts">✦ ♡ ✦</span>
+    </span>
+    <span class="flip-back">
+     <span class="back-doodle"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#d-mooncat"/></svg></span>
+     <p>You somehow make everything more fun, even the simplest moments.</p>
+     <span class="back-heart">♡</span>
+    </span>
+   </span>
+  </button>
+
+  <button class="flip-card" type="button" aria-label="Flip card 3" aria-pressed="false" onclick="flipCard(this)">
+   <span class="flip-inner">
+    <span class="flip-front">
+     <span class="doodle"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#d-teddy"/></svg></span>
+     <span class="card-number">♡ 03 ♡</span>
+     <span class="front-title">A happy feeling</span>
+     <span class="tiny-hearts">✦ ♡ ✦</span>
+    </span>
+    <span class="flip-back">
+     <span class="back-doodle"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#d-teddy"/></svg></span>
+     <p>Life genuinely feels better with you around.</p>
+     <span class="back-heart">♡</span>
+    </span>
+   </span>
+  </button>
+
+  <button class="flip-card" type="button" aria-label="Flip card 4" aria-pressed="false" onclick="flipCard(this)">
+   <span class="flip-inner">
+    <span class="flip-front">
+     <span class="doodle"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#d-letter"/></svg></span>
+     <span class="card-number">♡ 04 ♡</span>
+     <span class="front-title">Someone I trust</span>
+     <span class="tiny-hearts">✦ ♡ ✦</span>
+    </span>
+    <span class="flip-back">
+     <span class="back-doodle"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#d-letter"/></svg></span>
+     <p>You're the most trustworthy person in my life, someone I know I can always count on.</p>
+     <span class="back-heart">♡</span>
+    </span>
+   </span>
+  </button>
+
+  <button class="flip-card" type="button" aria-label="Flip card 5" aria-pressed="false" onclick="flipCard(this)">
+   <span class="flip-inner">
+    <span class="flip-front">
+     <span class="doodle"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#d-ribbon"/></svg></span>
+     <span class="card-number">♡ 05 ♡</span>
+     <span class="front-title">A tiny confession</span>
+     <span class="tiny-hearts">✦ ♡ ✦</span>
+    </span>
+    <span class="flip-back">
+     <span class="back-doodle"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#d-ribbon"/></svg></span>
+     <p>I secretly love the way you flirt.</p>
+     <span class="back-heart">♡</span>
+    </span>
+   </span>
+  </button>
+
+  <button class="flip-card" type="button" aria-label="Flip card 6" aria-pressed="false" onclick="flipCard(this)">
+   <span class="flip-inner">
+    <span class="flip-front">
+     <span class="doodle"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#d-tulip"/></svg></span>
+     <span class="card-number">♡ 06 ♡</span>
+     <span class="front-title">Your kind heart</span>
+     <span class="tiny-hearts">✦ ♡ ✦</span>
+    </span>
+    <span class="flip-back">
+     <span class="back-doodle"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#d-tulip"/></svg></span>
+     <p>Your kindness is one of the many things that makes you so special.</p>
+     <span class="back-heart">♡</span>
+    </span>
+   </span>
+  </button>
+
+  <button class="flip-card" type="button" aria-label="Flip card 7" aria-pressed="false" onclick="flipCard(this)">
+   <span class="flip-inner">
+    <span class="flip-front">
+     <span class="doodle"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#d-polar"/></svg></span>
+     <span class="card-number">♡ 07 ♡</span>
+     <span class="front-title">Just being you</span>
+     <span class="tiny-hearts">✦ ♡ ✦</span>
+    </span>
+    <span class="flip-back">
+     <span class="back-doodle"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#d-polar"/></svg></span>
+     <p>You're beautiful, both inside and out.</p>
+     <span class="back-heart">♡</span>
+    </span>
+   </span>
+  </button>
+
+  <button class="flip-card" type="button" aria-label="Flip card 8" aria-pressed="false" onclick="flipCard(this)">
+   <span class="flip-inner">
+    <span class="flip-front">
+     <span class="doodle"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#d-cloud"/></svg></span>
+     <span class="card-number">♡ 08 ♡</span>
+     <span class="front-title">Your caring side</span>
+     <span class="tiny-hearts">✦ ♡ ✦</span>
+    </span>
+    <span class="flip-back">
+     <span class="back-doodle"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#d-cloud"/></svg></span>
+     <p>You have such a caring heart and always make every person feel valued.</p>
+     <span class="back-heart">♡</span>
+    </span>
+   </span>
+  </button>
+
+  <button class="flip-card" type="button" aria-label="Flip card 9" aria-pressed="false" onclick="flipCard(this)">
+   <span class="flip-inner">
+    <span class="flip-front">
+     <span class="doodle"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#d-daisy"/></svg></span>
+     <span class="card-number">♡ 09 ♡</span>
+     <span class="front-title">The little things</span>
+     <span class="tiny-hearts">✦ ♡ ✦</span>
+    </span>
+    <span class="flip-back">
+     <span class="back-doodle"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#d-daisy"/></svg></span>
+     <p>I love how considerate you are and how you think about another person's feelings.</p>
+     <span class="back-heart">♡</span>
+    </span>
+   </span>
+  </button>
+
+  <button class="flip-card" type="button" aria-label="Flip card 10" aria-pressed="false" onclick="flipCard(this)">
+   <span class="flip-inner">
+    <span class="flip-front">
+     <span class="doodle"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#d-koala"/></svg></span>
+     <span class="card-number">♡ 10 ♡</span>
+     <span class="front-title">Your calm energy</span>
+     <span class="tiny-hearts">✦ ♡ ✦</span>
+    </span>
+    <span class="flip-back">
+     <span class="back-doodle"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#d-koala"/></svg></span>
+     <p>You're such a calm soul. I honestly don't know how you manage to stay so patient and rarely get angry.</p>
+     <span class="back-heart">♡</span>
+    </span>
+   </span>
+  </button>
+
+  <button class="flip-card" type="button" aria-label="Flip card 11" aria-pressed="false" onclick="flipCard(this)">
+   <span class="flip-inner">
+    <span class="flip-front">
+     <span class="doodle"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#d-blossom"/></svg></span>
+     <span class="card-number">♡ 11 ♡</span>
+     <span class="front-title">Our little walks</span>
+     <span class="tiny-hearts">✦ ♡ ✦</span>
+    </span>
+    <span class="flip-back">
+     <span class="back-doodle"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#d-blossom"/></svg></span>
+     <p>I love our little walks together, especially when we're walking around holding hands. Those little moments mean more to me than you know.</p>
+     <span class="back-heart">♡</span>
+    </span>
+   </span>
+  </button>
+
+  <button class="flip-card" type="button" aria-label="Flip card 12" aria-pressed="false" onclick="flipCard(this)">
+   <span class="flip-inner">
+    <span class="flip-front">
+     <span class="doodle"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#d-butterfly"/></svg></span>
+     <span class="card-number">♡ 12 ♡</span>
+     <span class="front-title">You include me</span>
+     <span class="tiny-hearts">✦ ♡ ✦</span>
+    </span>
+    <span class="flip-back">
+     <span class="back-doodle"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#d-butterfly"/></svg></span>
+     <p>I really appreciate how you translate things for me whenever you guys speak in Urdu. You always make sure I feel included, and I don't think you realise how much that means to me.</p>
+     <span class="back-heart">♡</span>
+    </span>
+   </span>
+  </button>
+
+  <button class="flip-card" type="button" aria-label="Flip card 13" aria-pressed="false" onclick="flipCard(this)">
+   <span class="flip-inner">
+    <span class="flip-front">
+     <span class="doodle"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#d-cat"/></svg></span>
+     <span class="card-number">♡ 13 ♡</span>
+     <span class="front-title">Not sorry!</span>
+     <span class="tiny-hearts">✦ ♡ ✦</span>
+    </span>
+    <span class="flip-back">
+     <span class="back-doodle"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#d-cat"/></svg></span>
+     <p>And I'm sorry, but also not sorry, for randomly breaking your moments just to give you a little shock. I don't think I'll ever stop doing that!</p>
+     <span class="back-heart">♡</span>
+    </span>
+   </span>
+  </button>
+
+  <button class="flip-card" type="button" aria-label="Flip card 14" aria-pressed="false" onclick="flipCard(this)">
+   <span class="flip-inner">
+    <span class="flip-front">
+     <span class="doodle"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#d-sparkle"/></svg></span>
+     <span class="card-number">♡ 14 ♡</span>
+     <span class="front-title">Even doing nothing</span>
+     <span class="tiny-hearts">✦ ♡ ✦</span>
+    </span>
+    <span class="flip-back">
+     <span class="back-doodle"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#d-sparkle"/></svg></span>
+     <p>Even doing absolutely nothing feels fun when I'm with you.</p>
+     <span class="back-heart">♡</span>
+    </span>
+   </span>
+  </button>
+
+  <button class="flip-card" type="button" aria-label="Flip card 15" aria-pressed="false" onclick="flipCard(this)">
+   <span class="flip-inner">
+    <span class="flip-front">
+     <span class="doodle"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#d-galaxy"/></svg></span>
+     <span class="card-number">♡ 15 ♡</span>
+     <span class="front-title">Always close</span>
+     <span class="tiny-hearts">✦ ♡ ✦</span>
+    </span>
+    <span class="flip-back">
+     <span class="back-doodle"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#d-galaxy"/></svg></span>
+     <p>I hope we stay close even when college becomes just a memory.</p>
+     <span class="back-heart">♡</span>
+    </span>
+   </span>
+  </button>
+
+  <button class="flip-card" type="button" aria-label="Flip card 16" aria-pressed="false" onclick="flipCard(this)">
+   <span class="flip-inner">
+    <span class="flip-front">
+     <span class="doodle"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#d-heart"/></svg></span>
+     <span class="card-number">♡ 16 ♡</span>
+     <span class="front-title">Simply you</span>
+     <span class="tiny-hearts">✦ ♡ ✦</span>
+    </span>
+    <span class="flip-back">
+     <span class="back-doodle"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#d-heart"/></svg></span>
+     <p>Simply being yourself is one of the reasons you're so special to me.</p>
+     <span class="back-heart">♡</span>
+    </span>
+   </span>
+  </button>
+ </div>
+ <p class="flip-hint">A little doodle, a little memory, and lots of love. 💙</p>
+ <button onclick="showPage('awardsPage')">Next surprise →</button>
+</div></section>
+
+<section class="page" id="awardsPage"><div class="inner">
+ <div class="eyebrow">A very important ceremony</div><h2>Rafiya's Official Awards 🏆</h2>
+ <p class="sub">Because being ordinary is not your thing ♡</p>
+ <div class="awards">
+  <div class="award"><h3>Golden Retriever Energy Award 🐶</h3><p>For being the human version of sunshine.</p></div>
+  <div class="award"><h3>Professional Flirt Award 😂</h3><p>For flirting like it's a full-time job.</p></div>
+  <div class="award"><h3>Human Sunshine Award ☀️</h3><p>For making everyone's day brighter.</p></div>
+  <div class="award"><h3>Drama-Free Queen Award 👑</h3><p>For being the calmest person around.</p></div>
+  <div class="award"><h3>Best Partner-in-Crime Award 💙</h3><p>For making ordinary college days unforgettable.</p></div>
+  <div class="award"><h3>Main Character Award ✨</h3><p>Because being ordinary was never an option.</p></div>
+  <div class="award"><h3>Patience of a Saint Award 🏆</h3><p>For putting up with all my nonsense!</p></div>
+ </div><button onclick="showPage('flowersPage')">Open your wishes →</button>
+</div></section>
+
+<section class="page" id="flowersPage"><div class="inner">
+ <div class="eyebrow">Little wishes, just for you</div><h2>Wishes Hidden in Flowers 🌷</h2>
+ <p class="sub">Tap each flower to reveal a little wish.</p>
+ <div class="flower-grid">
+  <button class="flower" onclick="reveal(this,'May you never lose the little things that make you, YOU.')"><span>🌷</span><small>Tap to reveal</small></button>
+  <button class="flower" onclick="reveal(this,'May life be as kind to you as you are to others.')"><span>🌸</span><small>Tap to reveal</small></button>
+  <button class="flower" onclick="reveal(this,'May you always find happiness in the smallest moments.')"><span>💐</span><small>Tap to reveal</small></button>
+  <button class="flower" onclick="reveal(this,'May every new chapter bring you something beautiful.')"><span>🪻</span><small>Tap to reveal</small></button>
+  <button class="flower" onclick="reveal(this,'May you never doubt how loved and appreciated you are.')"><span>🌼</span><small>Tap to reveal</small></button>
+  <button class="flower" onclick="reveal(this,'May you achieve everything your heart wishes for.')"><span>🌺</span><small>Tap to reveal</small></button>
+ </div><button onclick="showPage('finalPage')">One last thing →</button>
+</div></section>
+
+<section class="page" id="finalPage"><div class="inner">
+ <div class="eyebrow">One last thing ♡</div><h1>No matter where life takes us...</h1>
+ <p class="sub">I'm always going to treasure the memories we've made.</p>
+ <div style="font-size:34px;margin:20px">💙 ✨ 🌷</div>
+ <h2>Happy Birthday, Rafiya! ♡</h2>
+</div></section>
+<script>
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
+
+let opened=false;
+function openLetter(){if(opened)return;opened=true;const stage=document.getElementById('stage');stage.classList.add('open');document.getElementById('hint').textContent='';}
+function reveal(button,message){button.querySelector('small').textContent=message;}
+function flipCard(card){const flipped=card.classList.toggle('flipped');card.setAttribute('aria-pressed',String(flipped));}
+</script>
+</body>
+</html>
